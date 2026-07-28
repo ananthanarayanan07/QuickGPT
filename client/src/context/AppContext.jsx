@@ -4,7 +4,9 @@ import { dummyChats, dummyUserData } from "../assets/assets";
 import axios from 'axios';
 import toast from "react-hot-toast";
 
-axios.defaults.baseURL = import.meta.env.VITE_SERVER_URL;
+const serverUrl = import.meta.env.VITE_SERVER_URL?.trim();
+
+axios.defaults.baseURL = serverUrl || (import.meta.env.DEV ? 'http://localhost:3000' : '');
 
 
 const AppContext = createContext()

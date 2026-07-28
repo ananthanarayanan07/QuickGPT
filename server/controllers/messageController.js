@@ -38,7 +38,16 @@ export const textMessageController = async (req, res) => {
     await User.updateOne({_id: userId}, {$inc: {credits: -1}})
 
     } catch (error) {
-        res.json({success: false, message: error.message})
+        const status = error?.status || error?.response?.status || 500
+        const message = error?.response?.data?.error?.message || error?.response?.data?.message || error.message || 'Failed to generate a response'
+
+        console.error('Text message generation failed:', status, message)
+        return res.status(status).json({
+            success: false,
+            message,
+            status,
+            body: error?.response?.data || null
+        })
     }
 }
 
